@@ -1,0 +1,16 @@
+{
+  "name": "task-manager",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter shared dev\" \"pnpm --filter backend dev\" \"pnpm --filter web dev\"",
+    "build": "pnpm --filter shared build && pnpm -r --filter !shared build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "db:migrate": "pnpm --filter backend db:migrate",
+    "db:generate": "pnpm --filter backend db:generate"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.0"
+  }
+}

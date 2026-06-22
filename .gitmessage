@@ -1,0 +1,20 @@
+# <type>(<scope>): <subject>
+#   |        |        |
+#   |        |        +-> Summary in present tense, imperative, lowercase, no period at end (max 50 chars)
+#   |        +----------> Scope: web, mobile, backend, shared, deps, auth, tasks, config, etc.
+#   +-------------------> Type: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+#
+# -----------------------------------------------------------------------------------------
+# Body: Explain *why* and *what* (not *how*), wrapped at 72 characters.
+# 
+# -----------------------------------------------------------------------------------------
+# Footer: Breaking changes, co-authors, issue/PR references (e.g., Closes #123)
+#
+# -----------------------------------------------------------------------------------------
+# Guidelines:
+# 1. Use the imperative voice ("Add feature" not "Added feature")
+# 2. Limit the subject line to 50 characters
+# 3. Capitalize the subject line? No, keep it lowercase per conventional commits
+# 4. Do not end the subject line with a period
+# 5. Separate subject from body with a blank line
+# -----------------------------------------------------------------------------------------

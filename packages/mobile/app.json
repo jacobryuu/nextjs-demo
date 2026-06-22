@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "TaskManager",
+    "slug": "task-manager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "taskmanager",
+    "jsEngine": "jsc"
+  }
+}
