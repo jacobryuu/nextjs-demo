@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { useAuth } from "../contexts/AuthContext";
 import { api } from "../services/api";
+import { useSocket } from "../services/socket";
 import { TaskStatus, type Task } from "shared";
 
 export function TaskListScreen() {
@@ -34,6 +35,8 @@ export function TaskListScreen() {
   useEffect(() => {
     fetchTasks();
   }, [fetchTasks]);
+
+  useSocket(token, fetchTasks);
 
   async function addTask() {
     if (!newTitle.trim() || !token) return;

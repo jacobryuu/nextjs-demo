@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, FormEvent, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../lib/auth";
 import { api } from "../../lib/api";
-import type { Task } from "shared";
+import { useSocket } from "../../lib/socket";
+import { TaskStatus, type Task } from "shared";
 
 export default function TasksPage() {
   const { user, token, isLoading, logout } = useAuth();
@@ -19,11 +20,17 @@ export default function TasksPage() {
     }
   }, [user, token, isLoading, router]);
 
-  useEffect(() => {
+  const refreshTasks = useCallback(() => {
     if (token) {
       api.getTasks(token).then((res) => setTasks(res.tasks)).catch(console.error);
     }
   }, [token]);
+
+  useEffect(() => {
+    refreshTasks();
+  }, [refreshTasks]);
+
+  useSocket(token, refreshTasks);
 
   async function addTask(e: FormEvent) {
     e.preventDefault();
@@ -40,11 +47,11 @@ export default function TasksPage() {
   async function toggleStatus(task: Task) {
     if (!token) return;
     const nextStatus =
-      task.status === "TODO"
-        ? "IN_PROGRESS"
-        : task.status === "IN_PROGRESS"
-        ? "DONE"
-        : "TODO";
+      task.status === TaskStatus.TODO
+        ? TaskStatus.IN_PROGRESS
+        : task.status === TaskStatus.IN_PROGRESS
+        ? TaskStatus.DONE
+        : TaskStatus.TODO;
     const updated = await api.updateTask(task.id, { status: nextStatus }, token);
     setTasks((prev) => prev.map((t) => (t.id === task.id ? updated : t)));
   }

@@ -5,6 +5,7 @@ import {
   Logger,
 } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
+import { TasksGateway } from "./tasks.gateway";
 import { CreateTaskDto } from "./dto/create-task.dto";
 import { UpdateTaskDto } from "./dto/update-task.dto";
 import { QueryTaskDto } from "./dto/query-task.dto";
@@ -13,7 +14,10 @@ import { QueryTaskDto } from "./dto/query-task.dto";
 export class TasksService {
   private readonly logger = new Logger(TasksService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly tasksGateway: TasksGateway,
+  ) {}
 
   async findAll(userId: string, query: QueryTaskDto = {}) {
     const limit = query.limit ?? 50;
@@ -51,6 +55,7 @@ export class TasksService {
       },
     });
     this.logger.log(`Task created: ${task.id}`);
+    this.tasksGateway.notifyTasksChanged(userId);
     return task;
   }
 
@@ -61,6 +66,7 @@ export class TasksService {
       data: dto,
     });
     this.logger.log(`Task updated: ${task.id}`);
+    this.tasksGateway.notifyTasksChanged(userId);
     return task;
   }
 
@@ -68,5 +74,6 @@ export class TasksService {
     await this.findOne(id, userId);
     await this.prisma.task.delete({ where: { id } });
     this.logger.log(`Task deleted: ${id}`);
+    this.tasksGateway.notifyTasksChanged(userId);
   }
 }
